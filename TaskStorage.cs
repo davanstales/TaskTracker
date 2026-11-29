@@ -24,6 +24,19 @@ internal static class TaskStorage
     public static void Save(List<TrackedTask> tasks, string filePath)
     {
         string json = JsonSerializer.Serialize(tasks, SerializerOptions);
-        File.WriteAllText(filePath, json);
+        string tempPath = $"{filePath}.{Guid.NewGuid():N}.tmp";
+
+        try
+        {
+            File.WriteAllText(tempPath, json);
+            File.Move(tempPath, filePath, overwrite: true);
+        }
+        finally
+        {
+            if (File.Exists(tempPath))
+            {
+                File.Delete(tempPath);
+            }
+        }
     }
 }
