@@ -35,10 +35,15 @@ function render() {
   });
   const todoCount = tasks.filter(task => !task.isCompleted).length;
   const completedCount = tasks.length - todoCount;
+  const progress = tasks.length ? Math.round((completedCount / tasks.length) * 100) : 0;
 
   document.querySelector("#allCount").textContent = tasks.length;
   document.querySelector("#todoCount").textContent = todoCount;
   document.querySelector("#completedCount").textContent = completedCount;
+  document.querySelector("#openStat").textContent = todoCount;
+  document.querySelector("#doneStat").textContent = completedCount;
+  document.querySelector("#progressStat").textContent = progress;
+  document.querySelector("#progressBar").style.width = `${progress}%`;
   document.querySelector("#summary").textContent =
     `${visible.length} ${visible.length === 1 ? "task" : "tasks"}`;
 
@@ -79,6 +84,10 @@ function render() {
       </article>`;
   }).join("");
 }
+
+document.querySelector("#todayLabel").textContent =
+  new Intl.DateTimeFormat("en", { weekday: "long", month: "long", day: "numeric" })
+    .format(new Date()).toUpperCase();
 
 function escapeHtml(value) {
   const span = document.createElement("span");

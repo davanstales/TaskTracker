@@ -46,10 +46,51 @@
       </header>
 
       <section class="content">
+        <section class="welcome-panel" aria-label="Daily overview">
+          <div class="welcome-copy">
+            <p class="eyebrow" id="todayLabel">YOUR DAY</p>
+            <h1>Make today count.</h1>
+            <p>Small steps add up. Here’s what you’re working on.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <span class="sun-halo"></span>
+            <span class="sun">✦</span>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Task summary">
+          <article class="stat-card">
+            <span class="stat-icon open-icon" aria-hidden="true">↗</span>
+            <div class="stat-copy">
+              <span class="stat-label">In progress</span>
+              <strong class="stat-value" id="openStat">0</strong>
+            </div>
+            <span class="stat-caption">left to do</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon done-icon" aria-hidden="true">✓</span>
+            <div class="stat-copy">
+              <span class="stat-label">Completed</span>
+              <strong class="stat-value" id="doneStat">0</strong>
+            </div>
+            <span class="stat-caption">tasks finished</span>
+          </article>
+          <article class="stat-card progress-stat">
+            <span class="stat-icon progress-icon" aria-hidden="true">◷</span>
+            <div class="stat-copy">
+              <span class="stat-label">Overall progress</span>
+              <strong class="stat-value"><span id="progressStat">0</span><small>%</small></strong>
+            </div>
+            <div class="progress-track" aria-label="Completion progress">
+              <span id="progressBar"></span>
+            </div>
+          </article>
+        </section>
+
         <div class="heading-row">
           <div>
-            <p class="eyebrow">MY WORKSPACE</p>
-            <h1 id="viewTitle">All tasks</h1>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h2 id="viewTitle">All tasks</h2>
           </div>
           <div class="summary" id="summary">0 total</div>
         </div>
