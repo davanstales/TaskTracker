@@ -1,4 +1,4 @@
-# TaskTracker
+# TaskIT
 
 A web-based task tracker built with ASP.NET Core. It stores tasks in `tasks.json` in the working directory.
 

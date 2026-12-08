@@ -3,10 +3,27 @@ const searchInput = document.querySelector("#searchInput");
 const dialog = document.querySelector("#taskDialog");
 const form = document.querySelector("#taskForm");
 const formError = document.querySelector("#formError");
+const themeToggle = document.querySelector("#themeToggle");
 
 let tasks = [];
 let activeFilter = "all";
 let searchTimer;
+
+function updateThemeControl() {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+  document.querySelector("#themeIcon").textContent = isDark ? "☀" : "☾";
+  document.querySelector("#themeLabel").textContent = isDark ? "Light mode" : "Dark mode";
+}
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = nextTheme;
+  localStorage.setItem("taskit-theme", nextTheme);
+  updateThemeControl();
+});
+updateThemeControl();
 
 async function api(path, options = {}) {
   const response = await fetch(path, {

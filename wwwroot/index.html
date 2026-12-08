@@ -3,15 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Taskflow</title>
+  <title>TaskIT — your tasks, in focus</title>
   <link rel="stylesheet" href="/styles.css">
+  <script>
+    if (localStorage.getItem("taskit-theme") === "dark") {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
 </head>
 <body>
   <div class="shell">
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-mark">T</div>
-        <span>Taskflow</span>
+        <span>TaskIT</span>
       </div>
       <nav class="nav" aria-label="Task views">
         <button class="nav-item active" data-filter="all">
@@ -35,11 +40,15 @@
 
     <main class="main">
       <header class="topbar">
-        <button class="mobile-brand" aria-label="Taskflow">T</button>
+        <span class="mobile-brand" aria-hidden="true">T</span>
         <div class="search-wrap">
           <span class="search-icon">⌕</span>
           <input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks">
         </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">☾</span>
+          <span class="theme-label" id="themeLabel">Dark mode</span>
+        </button>
         <button class="primary-button" id="addTaskButton">
           <span>+</span> Add task
         </button>
