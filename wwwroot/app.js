@@ -177,6 +177,13 @@ taskList.addEventListener("click", async event => {
   }
 });
 
+taskList.addEventListener("dblclick", event => {
+  const card = event.target.closest(".task-card");
+  if (!card) return;
+  const task = tasks.find(item => item.id === Number(card.dataset.id));
+  if (task) openDialog(task);
+});
+
 taskList.addEventListener("contextmenu", event => {
   const card = event.target.closest(".task-card");
   if (card) event.preventDefault();
